@@ -28,8 +28,13 @@ jobs:
       - name: Build VST3 and Standalone
         run: cmake --build build --config Release --parallel
 
+      - name: List build files
+        run: Get-ChildItem build -Recurse -File | Select-Object -ExpandProperty FullName
+        shell: pwsh
+
       - name: Upload compiled plugins
         uses: actions/upload-artifact@v4
         with:
           name: WorshipStage-Windows-x64
-          path: build/WorshipStage_artefacts/Release/
+          path: build/
+          if-no-files-found: warn
